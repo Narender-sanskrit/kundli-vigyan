@@ -405,7 +405,7 @@ header.top .brand p{font-size:11.5px;letter-spacing:.5px;text-transform:uppercas
 /* pill tab bar */
 nav.tabs{
   position:sticky;top:0;z-index:44;display:flex;gap:7px;overflow-x:auto;
-  padding:10px 2px 11px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:none;
+  padding:10px 2px 11px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   background:rgba(247,245,240,.92);
   -webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
   box-shadow:0 6px 14px -12px rgba(23,20,50,.35);
@@ -413,7 +413,7 @@ nav.tabs{
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{
   border:1px solid transparent;background:rgba(255,255,255,.55);color:var(--muted);
-  padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:700;scroll-snap-align:start;
+  padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:700;
   transition:background .18s var(--ease),color .18s var(--ease),box-shadow .18s var(--ease),transform .12s var(--ease);
 }
 nav.tabs button:hover{background:#fff;color:var(--ink2);border-color:var(--line);transform:translateY(-1px)}
@@ -714,11 +714,215 @@ body.dark .skel-line{background:linear-gradient(90deg,#22304d 25%,#2b3c5c 37%,#2
 /* ---- focus visibility ---- */
 :focus-visible{outline:3px solid #C69B50;outline-offset:2px;border-radius:6px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #C69B50;outline-offset:2px}
+
+/* ================= GREEN + SAFFRON THEME (v10) ================= */
+:root{
+  --ink:#22302A; --ink2:#3C4E45; --muted:#6F8177;
+  --bg:#F8F6EF; --card:#FFFFFF; --line:#E4E0D2;
+  --saffron:#E8871E; --saffron-l:#FDF0DF; --indigo:#1B4332; --indigo-l:#E8F3EC;
+  --green:#2D6A4F; --green-l:#E8F3EC; --red:#9E3B32; --red-l:#F7E8E6; --gold:#E8871E;
+  --navy:#1B4332; --navy2:#2D6A4F; --teal:#2D6A4F;
+  --ring:0 0 0 3px rgba(232,135,30,.22);
+}
+body{background:#F8F6EF;
+  background-image:radial-gradient(1000px 420px at 10% -10%,#f2f8f3 0%,rgba(242,248,243,0) 62%),
+                   radial-gradient(820px 380px at 94% 0%,#fdf3e4 0%,rgba(253,243,228,0) 60%);
+  background-attachment:fixed;color:var(--ink)}
+header.top{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.74));border-bottom:1px solid rgba(27,67,50,.10)}
+.brand h1{color:#1B4332}
+.logo{background:radial-gradient(circle at 32% 26%,#ffc978,#E8871E 62%,#b9650f);box-shadow:0 6px 18px -6px rgba(232,135,30,.7)}
+nav.tabs{background:rgba(248,246,239,.96);box-shadow:0 8px 16px -14px rgba(27,67,50,.4)}
+nav.tabs button{background:rgba(255,255,255,.72);color:#5c6f64;border:1px solid transparent}
+nav.tabs button:hover{background:#fff;color:#1B4332;border-color:#E4E0D2}
+nav.tabs button.active{background:linear-gradient(135deg,#2D6A4F,#1B4332);color:#F8F6EF;box-shadow:0 10px 20px -12px rgba(27,67,50,.85)}
+.card h2{color:#1B4332}
+.card h2 .dot{background:linear-gradient(135deg,#f5a623,#E8871E);box-shadow:0 0 0 3px rgba(232,135,30,.16)}
+.btn{background:linear-gradient(135deg,#2D6A4F,#1B4332);color:#fff;box-shadow:0 10px 22px -14px rgba(27,67,50,.95)}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#fff;color:#1B4332;border:1px solid #E0DCCE}
+.btn.ghost:hover{border-color:#E8871E;color:#b9650f}
+input:focus,select:focus{border-color:#E8871E;box-shadow:var(--ring)}
+.tag{background:#E8F3EC;color:#1B4332}
+.tag.s{background:#FDF0DF;color:#a8620f}
+tbody tr:hover{background:#faf8f1}
+.glance .g{background:linear-gradient(160deg,#fffdf8,#f1f8f3);border:1px solid rgba(45,106,79,.16)}
+.glance .g .l{color:#6d8a78}.glance .g .v{color:#1B4332}.glance .g .s{color:#7d8a80}
+.bnav{background:rgba(255,255,255,.97);border-top:1px solid rgba(27,67,50,.10)}
+.bnav button.active{color:#1B4332;background:#E8F3EC}
+.ksub{background:rgba(248,246,239,.96)}
+.ksub button.on{background:linear-gradient(135deg,#2D6A4F,#1B4332);color:#F8F6EF}
+.csbtn.on{background:linear-gradient(135deg,#2D6A4F,#1B4332);color:#F8F6EF}
+.sh-grid button.active{border-color:#E8871E;background:#FDF0DF;color:#a8620f}
+.upd-banner{background:linear-gradient(135deg,#2D6A4F,#1B4332)}
+.upd-banner button{background:#E8871E;color:#1B4332}
+.ft-links a{color:#b9650f}
+footer.bot{border-top:1px solid rgba(27,67,50,.12)}
+
+/* dark = deep forest + saffron */
+body.dark{--ink:#EEF3EC;--ink2:#C2D2C6;--muted:#8FA396;--bg:#0F1F17;--card:#16281E;--line:#2A4033;
+  --saffron:#E8871E;--saffron-l:#2E2415;--indigo:#E8871E;--indigo-l:#1D3327;
+  --green:#8FC9A6;--green-l:#1B3527;--red:#E08A80;--red-l:#3A2320;--gold:#E8871E}
+body.dark{background:#0F1F17;background-image:radial-gradient(1000px 440px at 8% -10%,#16301f 0%,rgba(22,48,31,0) 60%),radial-gradient(820px 380px at 96% 0%,#2a2113 0%,rgba(42,33,19,0) 58%);background-attachment:fixed}
+body.dark header.top{background:linear-gradient(180deg,rgba(15,31,23,.97),rgba(15,31,23,.74));border-bottom-color:rgba(255,255,255,.08)}
+body.dark .brand h1{color:#EEF3EC}
+body.dark nav.tabs{background:rgba(15,31,23,.96)}
+body.dark nav.tabs button{background:rgba(255,255,255,.05);color:#A9BCAF}
+body.dark nav.tabs button.active{background:linear-gradient(135deg,#E8871E,#c26f12);color:#12251A}
+body.dark .card h2{color:#EEF3EC}
+body.dark .btn{background:linear-gradient(135deg,#E8871E,#c26f12);color:#12251A}
+body.dark .btn.ghost{background:rgba(255,255,255,.05);color:#E6EFE7;border-color:#2A4033}
+body.dark .glance .g{background:linear-gradient(160deg,#1D3327,#16281E);border-color:rgba(232,135,30,.26)}
+body.dark .glance .g .v{color:#F2DFC0}.glance .g .l{color:#b39a63}
+body.dark .bnav{background:rgba(15,31,23,.97);border-top-color:rgba(255,255,255,.08)}
+body.dark .bnav button.active{background:rgba(232,135,30,.16);color:#F2DFC0}
+body.dark .ksub{background:rgba(15,31,23,.96)}
+body.dark .ksub button.on,body.dark .csbtn.on{background:linear-gradient(135deg,#E8871E,#c26f12);color:#12251A}
+body.dark .ft-links a{color:#E8871E}
+
+/* ---- hamburger + right drawer ---- */
+.hamb{display:none;flex-direction:column;justify-content:center;gap:4px;width:38px;height:38px;border:1px solid var(--line);
+  background:#fff;border-radius:11px;cursor:pointer;padding:0 9px;margin-right:2px}
+.hamb span{display:block;height:2px;border-radius:2px;background:#1B4332}
+body.dark .hamb{background:rgba(255,255,255,.06);border-color:#2A4033}
+body.dark .hamb span{background:#EEF3EC}
+@media(max-width:700px){.hamb{display:flex}}
+.drawwrap{position:fixed;inset:0;z-index:90;display:none;background:rgba(10,26,18,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.drawwrap.open{display:block}
+.drawer{position:absolute;top:0;left:0;right:auto;bottom:0;width:min(340px,86vw);transform:none;background:var(--card);display:flex;flex-direction:column;
+  box-shadow:-20px 0 50px -24px rgba(0,0,0,.5);animation:dwIn .22s cubic-bezier(.2,.7,.3,1)}
+@keyframes dwIn{from{opacity:.55}to{opacity:1}}
+.dw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 14px;border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,#2D6A4F,#1B4332);color:#F8F6EF}
+.dw-brand{display:flex;align-items:center;gap:10px}
+.dw-logo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 26%,#ffc978,#E8871E 62%,#b9650f);font-size:16px}
+.dw-brand b{display:block;font-size:14px}
+.dw-brand span{font-size:10.5px;opacity:.8;letter-spacing:.4px}
+.dw-top button{border:none;background:rgba(255,255,255,.16);color:#fff;width:32px;height:32px;border-radius:50%;font-size:14px;cursor:pointer}
+.dw-list{flex:1;overflow-y:auto;padding:10px 8px}
+.dw-grp{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#8a9a8f;margin:12px 10px 5px}
+.dw-item{display:flex;align-items:center;gap:11px;width:100%;border:none;background:none;font-family:inherit;font-size:13.5px;
+  font-weight:600;color:var(--ink2);padding:11px 10px;border-radius:11px;cursor:pointer;text-align:left}
+.dw-item:hover{background:var(--bg)}
+.dw-item.on{background:#E8F3EC;color:#1B4332}
+.dw-item .ic{width:20px;height:20px;flex:0 0 auto;color:#2D6A4F}
+.dw-item .ic svg{width:20px;height:20px}
+.dw-foot{padding:12px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);text-align:center}
+body.dark .dw-item.on{background:#1B3527;color:#EEF3EC}
+
+/* ---- home tiles ---- */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;padding:16px 8px 14px;border:none;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);font-family:inherit;cursor:pointer;
+  min-height:104px;transition:background .15s var(--ease)}
+.tile:nth-child(3n){border-right:none}
+.tile .ti{width:34px;height:34px;display:grid;place-items:center;color:#E8871E}
+.tile .ti svg{width:30px;height:30px}
+.tile .tt{font-size:11.5px;font-weight:700;color:var(--ink2);text-align:center;line-height:1.3}
+.tile:hover{background:#fbf8ef}
+.tile:active{background:#FDF0DF}
+body.dark .tile{background:#16281E;border-color:#2A4033}
+body.dark .tile:hover{background:#1B3527}
+body.dark .tile .tt{color:#C2D2C6}
+body.dark .tile .ti{color:#E8871E}
+@keyframes flashCard{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 0 3px rgba(232,135,30,.55)}}
+.flash{animation:flashCard 1.2s ease}
+
+/* ================= BLACK + GOLD THEME (reference screenshots) ================= */
+body.theme-gold{
+  --ink:#FFFFFF; --ink2:#C9C9C9; --muted:#8E8E8E;
+  --bg:#050505; --card:#151515; --line:#292929;
+  --saffron:#F4BD00; --saffron-l:#2A2205; --indigo:#F4BD00; --indigo-l:#1E1A08;
+  --green:#F4BD00; --green-l:#2A2205; --red:#E08A80; --red-l:#3A2320; --gold:#F4BD00;
+  background:#050505;
+  background-image:none;
+  color:#FFFFFF;
+}
+body.theme-gold header.top{background:#050505;border-bottom:1px solid #292929}
+body.theme-gold .brand h1{color:#F4BD00}
+body.theme-gold .brand p{color:#8E8E8E}
+body.theme-gold .logo{background:radial-gradient(circle at 32% 26%,#ffd964,#F4BD00 62%,#b98f00);color:#050505}
+body.theme-gold nav.tabs{background:#050505;box-shadow:none;border-bottom:1px solid #292929}
+body.theme-gold nav.tabs button{background:transparent;border:none;border-radius:0;color:#B8B8B8;padding:12px 14px;font-weight:600}
+body.theme-gold nav.tabs button.active{background:transparent;color:#FFFFFF;box-shadow:none;border-bottom:2.5px solid #F4BD00;border-radius:0}
+body.theme-gold .card{background:#151515;border:1px solid #292929;box-shadow:none;border-radius:8px}
+body.theme-gold .card h2{color:#FFFFFF;border-bottom:1px solid #292929}
+body.theme-gold .card h2 .dot{background:#F4BD00;box-shadow:none;border-radius:50%}
+body.theme-gold .btn{background:#F4BD00;color:#050505;box-shadow:none}
+body.theme-gold .btn.ghost{background:transparent;color:#E8E8E8;border:1px solid #333}
+body.theme-gold .tile{background:transparent;border-right:1px solid #292929;border-bottom:1px solid #292929}
+body.theme-gold .tiles{border-color:#292929;border-radius:0}
+body.theme-gold .tile .ti{color:#F4BD00}
+body.theme-gold .tile .tt{color:#FFFFFF}
+body.theme-gold .tile:hover,body.theme-gold .tile:active{background:#101010}
+body.theme-gold .glance .g{background:#101010;border:1px solid #292929}
+body.theme-gold .glance .g .v{color:#F4BD00}
+body.theme-gold .glance .g .l{color:#8E8E8E}
+body.theme-gold .bnav{background:#0B0B0B;border-top:1px solid #292929}
+body.theme-gold .bnav button{color:#9A9A9A}
+body.theme-gold .bnav button.active{color:#F4BD00;background:transparent}
+body.theme-gold .ksub{background:#050505;border-bottom:1px solid #292929}
+body.theme-gold .ksub button{background:transparent;border:none;border-radius:0;color:#B8B8B8;padding:11px 12px}
+body.theme-gold .ksub button.on{background:transparent;color:#FFFFFF;border-bottom:2.5px solid #F4BD00}
+body.theme-gold .stat{background:#101010;border:1px solid #292929}
+body.theme-gold input,body.theme-gold select{background:#101010;border-color:#292929;color:#fff}
+body.theme-gold th{color:#8E8E8E;border-bottom:1px solid #292929}
+body.theme-gold td{border-bottom:1px solid #1E1E1E}
+body.theme-gold tbody tr:hover{background:#101010}
+body.theme-gold .hamb{background:#101010;border-color:#292929}
+body.theme-gold .hamb span{background:#F4BD00}
+body.theme-gold .drawer{background:#101010}
+body.theme-gold .dw-top{background:#0B0B0B;border-bottom:1px solid #292929;color:#F4BD00}
+body.theme-gold .dw-item{color:#D6D6D6}
+body.theme-gold .dw-item .ic{color:#F4BD00}
+body.theme-gold .dw-item.on{background:#1E1A08;color:#F4BD00}
+body.theme-gold .ft-name{color:#fff}
+body.theme-gold footer.bot{border-top:1px solid #292929;color:#8E8E8E}
+body.theme-gold .ft-links a{color:#F4BD00}
+
+/* search overlay */
+.searchwrap{position:fixed;inset:0;z-index:95;display:none;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.searchwrap.open{display:block}
+.searchbox{max-width:560px;margin:60px auto 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.6)}
+.searchbox input{width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:15px 16px;font-size:15px;background:transparent;color:var(--ink)}
+.searchbox input:focus{box-shadow:none;border-color:var(--line)}
+.sresults{max-height:60vh;overflow-y:auto}
+.sres{display:flex;align-items:center;gap:11px;width:100%;border:none;background:none;font-family:inherit;font-size:13.5px;
+  font-weight:600;color:var(--ink2);padding:12px 16px;text-align:left;cursor:pointer;border-bottom:1px solid var(--line)}
+.sres:hover{background:var(--bg)}
+.sres .ic{width:18px;height:18px;color:var(--saffron);flex:0 0 auto}
+.sres .ic svg{width:18px;height:18px}
+.sempty{padding:16px;font-size:12.5px;color:var(--muted);text-align:center}
+.searchbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.searchbtn svg{width:18px;height:18px;stroke:#1B4332}
+body.dark .searchbtn,body.theme-gold .searchbtn{background:rgba(255,255,255,.06);border-color:var(--line)}
+body.dark .searchbtn svg,body.theme-gold .searchbtn svg{stroke:var(--saffron)}
+
+/* ---- grouped home tiles ---- */
+.tgrp{margin-top:16px}
+.tgt{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:0 4px 7px}
+.tile.soon{opacity:.55}
+.tile .tsoon{font-size:9px;font-weight:700;color:var(--saffron);letter-spacing:.4px;margin-top:-4px}
+.sh-item{display:flex;flex-direction:column;gap:2px;align-items:flex-start;border:1px solid var(--line);background:var(--card);
+  border-radius:12px;padding:11px 13px;font-family:inherit;cursor:pointer;text-align:left}
+.sh-item b{font-size:13.5px;color:var(--ink)}
+.sh-item span{font-size:11.5px;color:var(--muted)}
+body.theme-gold .tgt{color:#8E8E8E}
+body.theme-gold .tgrp .tiles{border:1px solid #292929}
+
+/* ---- no horizontal page overflow: keeps fixed overlays glued to the viewport ---- */
+html,body{max-width:100%;overflow-x:hidden}
+body{overscroll-behavior-x:none}
+.drawwrap{width:100vw;max-width:100vw}
+.drawer{left:0;right:auto}
+.searchwrap{width:100vw}
+/* the tab strip may scroll inside itself, never the page */
+nav.tabs{max-width:100%;overflow-x:auto;overflow-y:hidden}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="top">
+    <button class="hamb" id="hambBtn" aria-label="मेन्यू खोलें"><span></span><span></span><span></span></button>
     <div class="logo">ॐ</div>
     <div class="brand">
       <h1>कुंडली विज्ञान <span style="font-weight:600;font-size:13px;color:var(--muted)">Kundli Vigyan</span></h1>
@@ -726,6 +930,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     </div>
     <div class="spacer"></div>
     <button class="langbtn" id="installBtn" style="display:none" title="Install app">⤓ <span class="hi">इंस्टॉल</span><span class="en">Install</span></button>
+    <button class="searchbtn" id="searchBtn" aria-label="खोजें">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
     <span class="netbadge" id="netBadge" title="Online">●</span>
     <button class="langbtn" id="darkBtn" title="Dark mode" aria-label="Dark mode">◐</button>
     <button class="langbtn" id="langBtn">EN / हिं</button>
@@ -753,6 +960,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <button id="bnavMore"><i>⋯</i><span><b class="hi">और</b><b class="en">More</b></span></button>
   </nav>
 
+  <div class="searchwrap" id="searchWrap">
+    <div class="searchbox">
+      <input id="searchInput" type="search" placeholder="कुंडली, पंचांग, मुहूर्त, दशा… खोजें" aria-label="सुविधा खोजें">
+      <div class="sresults" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="drawwrap" id="drawWrap">
+    <aside class="drawer" id="drawer">
+      <div class="dw-top">
+        <div class="dw-brand"><div class="dw-logo">ॐ</div><div><b>कुंडली विज्ञान</b><span>Kundli Vigyan</span></div></div>
+        <button id="drawClose" aria-label="मेन्यू बंद करें">✕</button>
+      </div>
+      <div class="dw-list" id="drawList"></div>
+      <div class="dw-foot">saralsanskrit.in</div>
+    </aside>
+  </div>
+
   <div class="sheetwrap" id="sheetWrap">
     <div class="sheet">
       <div class="sh-top"><b>सभी विभाग</b><button id="sheetClose">✕</button></div>
@@ -766,6 +991,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 
   <div id="panels" style="display:none">
+    <section class="panel" id="panel-birth"></section>
     <section class="panel active" id="panel-home"></section>
     <section class="panel" id="panel-panchang"></section>
     <section class="panel" id="panel-kundli"></section>
@@ -804,7 +1030,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     </div>
     <div class="ft-bot">
       <span>© 2026 SaralSanskrit.in</span>
-      <span class="hi">संस्करण v9.3 · 14/12/2026</span><span class="en">Version v9.3 · 14/12/2026</span>
+      <span class="hi">संस्करण v11.7 · 15/12/2026</span><span class="en">Version v11.7 · 15/12/2026</span>
     </div>
   </footer>
 </div>
@@ -9702,7 +9928,7 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
   }
   function birthForm() {
     const b = state.birth;
-    return '<div class="card"><h2><span class="dot"></span>' + T('जन्म विवरण', 'Birth details') + '</h2><div class="form">' +
+    return '<div class="card" id="birthFormCard"><h2><span class="dot"></span>' + T('जन्म विवरण', 'Birth details') + '</h2><div class="form">' +
       '<div class="field"><label>' + T('नाम', 'Name') + '</label><input id="bName" value="' + esc(b.name) + '"></div>' +
       '<div class="field"><label>' + T('जन्म तिथि', 'Date') + '</label><input type="date" id="bDate" value="' + b.date + '"></div>' +
       '<div class="field"><label>' + T('जन्म समय', 'Time') + '</label><input type="time" id="bTime" value="' + b.time + '"></div>' +
@@ -9724,6 +9950,18 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
         (b.tzName ? ' · ' + T('समय क्षेत्र', 'time zone') + ' <b>' + esc(b.tzName) + '</b> (' + tzLabel(tzOffsetFor(b.tzName, Date.now())) + ')' : '') + '</div>' : '') +
       '</div>';
   }
+  function commitBirthForm() {
+    try {
+      const g = id => { const e = document.getElementById(id); return e ? e.value : null; };
+      const nm = g('bName'), dt = g('bDate'), tm = g('bTime'), la = g('bLat'), lo = g('bLon');
+      if (nm !== null) state.birth.name = nm;
+      if (dt) state.birth.date = dt;
+      if (tm) state.birth.time = tm;
+      if (la) state.birth.lat = parseFloat(la) || state.birth.lat;
+      if (lo) state.birth.lon = parseFloat(lo) || state.birth.lon;
+    } catch (e) { }
+  }
+
   function wireBirthForm() {
     const b = state.birth;
     const sync = () => {
@@ -9731,18 +9969,22 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
       if (idx === -1) return;
       const c = CITIES[idx];
       if (c) { $('#bLat').value = c[2].toFixed(4); $('#bLon').value = c[3].toFixed(4); }
+      commitBirthForm();
       state.birth.tzName = ''; state.birth.place = '';
       state._k = null;
       renderAll();
     };
     $('#bCity').addEventListener('change', sync);
     wirePlaceSearch('b', state.birth, r => {
+      commitBirthForm();
       state.birth.city = -1;
       state._k = null;
       renderAll();
       toast(T('स्थान चुना गया: ', 'Place selected: ') + r.name);
     });
     $('#bGo').addEventListener('click', () => {
+      state.generated = true;
+      try { localStorage.setItem('kv_generated', '1'); } catch (e) { }
       b.name = $('#bName').value.trim(); b.date = $('#bDate').value; b.time = $('#bTime').value || '12:00';
       b.city = +$('#bCity').value; b.lat = +$('#bLat').value; b.lon = +$('#bLon').value;
       b.tz = +$('#bTz').value; b.house = $('#bHouse').value; b.houseSet = true; b.ayan = +$('#bAyan').value; b.node = +$('#bNode').value;
@@ -9793,7 +10035,7 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
 
   function savedCard() {
     const list = loadSaved();
-    let h = '<div class="card"><h2><span class="dot"></span>' + T('सहेजी गई कुंडलियाँ', 'Saved charts') + '</h2>';
+    let h = '<div class="card" id="savedCard"><h2><span class="dot"></span>' + T('सहेजी गई कुंडलियाँ', 'Saved charts') + '</h2>';
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
       '<button class="btn" id="svSave">' + T('यह कुंडली सहेजें', 'Save this chart') + '</button>' +
       '<button class="btn ghost" id="svLink">' + T('लिंक कॉपी करें', 'Copy link') + '</button>' +
@@ -9878,273 +10120,102 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
   }
 
   /* ================= HOME ================= */
+
+  /* ---------- home tile icons (inline SVG, no external assets) ---------- */
+  const ICO = {
+    kundli: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3.4L20.6 12 12 20.6 3.4 12z"/></svg>',
+    panchang: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>',
+    phal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.4l6.1-.8z"/></svg>',
+    milan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></svg>',
+    varsh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    muhurat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 4v17M15 4v17M3 14.5h18"/></svg>',
+    num: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 7h4l-2 10M13 7h5M13 12h5M13 17h5"/></svg>',
+    kp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l9 10-9 10L3 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
+    varga: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg>',
+    dasha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 12l4-4M12 3.5V5M20.5 12H19M12 20.5V19M3.5 12H5"/></svg>',
+    report: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+    saved: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg>',
+    gochar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-25 12 12)"/></svg>',
+    bala: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></svg>',
+    yoga: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V13M12 13l-5 7M12 13l5 7M6 9.5h12"/></svg>'
+  };
+
+  const HOME_TILES = [
+    { grp: 'जन्म कुंडली', k: 'kundli', t: 'जन्म कुंडली', tab: 'kundli', ico: 'kundli', need: 1 },
+    { k: 'nav', t: 'नवांश कुंडली', tab: 'kundli', sub: 'nav', ico: 'varga', need: 1 },
+    { k: 'moon', t: 'चंद्र कुंडली', tab: 'kundli', sub: 'moon', ico: 'gochar', need: 1 },
+    { k: 'planets', t: 'ग्रह स्थिति', tab: 'kundli', sub: 'planets', ico: 'gochar', need: 1 },
+    { k: 'bhava', t: 'भाव विश्लेषण', tab: 'kundli', sub: 'bhava', ico: 'kundli', need: 1 },
+    { k: 'varga', t: 'षोडशवर्ग', tab: 'kundli', sub: 'shodash', ico: 'varga', need: 1 },
+    { grp: 'विश्लेषण', k: 'phal', t: 'फलादेश', tab: 'phal', ico: 'phal', need: 1 },
+    { k: 'dasha', t: 'दशाएँ', tab: 'kundli', sub: 'dasha', ico: 'dasha', need: 1 },
+    { k: 'bala', t: 'षड्बल', tab: 'kundli', sub: 'bala', ico: 'bala', need: 1 },
+    { k: 'yoga', t: 'योग एवं दोष', tab: 'kundli', sub: 'yoga', ico: 'yoga', need: 1 },
+    { k: 'kp', t: 'KP विश्लेषण', tab: 'kp', ico: 'kp', need: 1 },
+    { k: 'varshphal', t: 'वर्षफल', tab: 'varshphal', ico: 'varsh', need: 1 },
+    { k: 'milan', t: 'कुंडली मिलान', tab: 'milan', ico: 'milan', need: 1 },
+    { grp: 'पंचांग एवं मुहूर्त', k: 'panchang', t: 'दैनिक पंचांग', tab: 'panchang', ico: 'panchang' },
+    { k: 'chog', t: 'चौघड़िया', tab: 'panchang', ico: 'muhurat' },
+    { k: 'rahukaal', t: 'राहु काल', tab: 'panchang', ico: 'muhurat' },
+    { k: 'hora', t: 'होरा', tab: 'panchang', ico: 'muhurat' },
+    { k: 'muhurat', t: 'मुहूर्त खोज', tab: 'muhurat', ico: 'muhurat' },
+    { k: 'calendar', t: 'हिन्दू कैलेंडर', tab: 'calendar', ico: 'calendar' },
+    { grp: 'राशिफल एवं गोचर', k: 'rashifal', t: 'दैनिक राशिफल', ico: 'phal', soon: 1 },
+    { k: 'saptahik', t: 'साप्ताहिक राशिफल', ico: 'phal', soon: 1 },
+    { k: 'maasik', t: 'मासिक राशिफल', ico: 'varsh', soon: 1 },
+    { k: 'gochar', t: 'ग्रह गोचर', tab: 'kundli', sub: 'planets', ico: 'gochar', need: 1 },
+    { grp: 'अन्य', k: 'numerology', t: 'अंक ज्योतिष', tab: 'numerology', ico: 'num' },
+    { k: 'saved', t: 'सहेजी कुंडलियाँ', act: 'saved', ico: 'saved' },
+    { k: 'report', t: 'PDF रिपोर्ट', tab: 'report', ico: 'report', need: 1 }
+  ];
+
+
+  function homeTiles() {
+    let h = '', lastGrp = '';
+    HOME_TILES.forEach(t => {
+      if (t.grp && t.grp !== lastGrp) {
+        if (lastGrp) h += '</div></div>';
+        h += '<div class="tgrp"><div class="tgt">' + t.grp + '</div><div class="tiles">';
+        lastGrp = t.grp;
+      }
+      h += '<button class="tile' + (t.soon ? ' soon' : '') + '" data-tile="' + t.k + '">' +
+        '<span class="ti">' + (ICO[t.ico] || '') + '</span><span class="tt">' + t.t + '</span>' +
+        (t.soon ? '<span class="tsoon">' + T('जल्द', 'soon') + '</span>' : '') + '</button>';
+    });
+    if (lastGrp) h += '</div></div>';
+    return h;
+  }
+
+  function wireTiles() {
+    $$('.tile').forEach(b => b.addEventListener('click', () => {
+      const t = HOME_TILES.filter(x => x.k === b.dataset.tile)[0];
+      if (!t) return;
+      if (t.soon) { toast(T('यह सुविधा अगले संस्करण में आएगी', 'This feature arrives in the next version')); return; }
+      if (t.act === 'saved') {
+        const el = document.getElementById('savedCard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (t.need && !state.generated) {
+        state.pendingTab = t.tab;
+        state.pendingSub = t.sub || null;
+        activateTab('birth');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (t.sub) state.kTab = t.sub;
+      activateTab(t.tab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+  }
+
   function renderHome() {
     const el = $('#panel-home');
-    let h = birthForm();
-    h += savedCard();
-    const k = getKundli();
-    if (!k) { el.innerHTML = h; wireBirthForm(); wireSaved(); return; }
-    let _prepend = '';
-
-    const now = Date.now();
-    const ascSid = k.asc.sid;
-    const items = K.GRAHAS.map(g => ({ house: k.planets[g].house, label: gAb(g) + ' ' + Math.floor(k.planets[g].deg), retro: k.planets[g].retro }));
-    items.push({ house: 1, label: T('ल', 'As') + ' ' + Math.floor(k.asc.deg), retro: false });
-
-    const vim = D.vimshottari(k.planets.Moon.sid, k.jdMsBirth, 3);
-    const cur = D.current(vim, now);
-    const yogas = PH.yogas(k);
-    const sb = sbOf(k);
-
-    // today's panchang (birth place)
-    const today = new Date();
-    const t0 = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - state.birth.tz * 3600000);
-    const pcInfo = CAL.dayInfo(t0, state.birth.lat, state.birth.lon, state.birth.tz);
-    const fest = CAL.festivals(pcInfo);
-
-    // ---- today at a glance (one terse line per item, Co-Star / CHANI style) ----
-    let glance = '<div class="glance">' +
-      '<div class="g"><div class="l">' + T('तिथि', 'Tithi') + '</div><div class="v">' + esc(pcInfo.tithiHi || '') + '</div><div class="s">' + esc(state.lang === 'hi' ? K.VAAR_HI[pcInfo.weekday] : K.VAAR[pcInfo.weekday]) + '</div></div>' +
-      '<div class="g"><div class="l">' + T('नक्षत्र', 'Nakshatra') + '</div><div class="v">' + esc(K.NAK_HI[pcInfo.nak] || '') + '</div><div class="s">' + T('आज', 'today') + '</div></div>' +
-      '<div class="g"><div class="l">' + T('चन्द्र राशि', 'Moon sign') + '</div><div class="v">' + esc(sName(k.planets.Moon.sign)) + '</div><div class="s">' + T('जन्म राशि', 'birth sign') + '</div></div>' +
-      '<div class="g"><div class="l">' + T('चालू दशा', 'Running dasha') + '</div><div class="v">' + esc(gName(cur.maha.lord)) + '</div><div class="s">' + esc(cur.antar ? gName(cur.antar.lord) : '') + '</div></div>' +
-      (fest && fest.length ? '<div class="g" style="grid-column:1/-1"><div class="l">' + T('आज विशेष', 'Today') + '</div><div class="v">' + esc(fest.map(f => f.hi || f).join(' · ')) + '</div></div>' : '') +
-      '</div>';
-    const glanceCard = '<div class="card"><h2><span class="dot"></span>' + T('आज एक नज़र में', 'Today at a glance') + '</h2>' + glance + '</div>';
-
-    _prepend = glanceCard;
-    h += '<div class="card"><h2><span class="dot"></span>' + T('आज का पंचांग', "Today's panchang") +
-      ' <span class="tag s">' + esc(state.lang === 'hi' ? K.VAAR_HI[pcInfo.weekday] : K.VAAR[pcInfo.weekday]) + '</span></h2>';
-    h += '<div class="stats">';
-    h += '<div class="stat"><div class="k">' + T('तिथि', 'Tithi') + '</div><div class="v">' + esc(pcInfo.tithiHi) + '</div><div class="s">' + T(pcInfo.paksha === 'Shukla' ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष', pcInfo.paksha) + '</div></div>';
-    h += '<div class="stat"><div class="k">' + T('नक्षत्र', 'Nakshatra') + '</div><div class="v">' + esc(nName(pcInfo.nak)) + '</div></div>';
-    h += '<div class="stat"><div class="k">' + T('सूर्योदय', 'Sunrise') + '</div><div class="v num">' + (pcInfo.rise ? ms2hm(pcInfo.rise.getTime(), state.birth.tz) : '—') + '</div></div>';
-    h += '<div class="stat"><div class="k">' + T('सूर्यास्त', 'Sunset') + '</div><div class="v num">' + (pcInfo.set ? ms2hm(pcInfo.set.getTime(), state.birth.tz) : '—') + '</div></div>';
-    const rk = pcInfo.rise && pcInfo.set ? K.rahuKaal(K.msToJd(pcInfo.rise.getTime()), K.msToJd(pcInfo.set.getTime()), pcInfo.weekday) : null;
-    h += '<div class="stat" style="background:var(--red-l);border-color:#f3cdca"><div class="k">' + T('राहु काल', 'Rahu Kaal') + '</div><div class="v num">' + (rk ? hm(rk.start, state.birth.tz) + '–' + hm(rk.end, state.birth.tz) : '—') + '</div></div>';
-    h += '<div class="stat"><div class="k">' + T('मास / संवत', 'Month / Samvat') + '</div><div class="v">' + esc(state.lang === 'hi' ? K.MAAS_HI[pcInfo.masa] : K.MAAS[pcInfo.masa]) + '</div><div class="s">' + T('वि.सं. ', 'VS ') + (pcInfo.year + 57) + '</div></div>';
-    h += '</div>';
-    if (fest.length) h += '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">' + fest.map(f => '<span class="tag r">' + esc(state.lang === 'hi' ? f.hi : f.en) + '</span>').join('') + '</div>';
-    h += '</div>';
-
-    h += '<div class="card"><h2><span class="dot"></span>' + T('जन्म कुंडली सार', 'Birth chart summary') + '</h2><div class="two">';
-    // chart style: North / South / East
-    const CS = state.chartStyle || 'N';
-    h += '<div class="csbar noprint">' +
-      [['N', T('उत्तर', 'North')], ['S', T('दक्षिण', 'South')], ['E', T('पूर्व', 'East')]].map(x =>
-        '<button class="csbtn' + (CS === x[0] ? ' on' : '') + '" data-cs="' + x[0] + '">' + x[1] + '</button>').join('') +
-      '</div>';
-    h += '<div class="chartwrap">' + drawChart(k.asc.sign, items, { dark: state.dark }) + '<div class="cap">' + T('लग्न कुंडली (D-1)', 'Rashi chart (D-1)') + '</div></div>';
-    h += '<div>';
-    h += '<div class="kpis">' +
-      '<span class="kpi">' + T('लग्न', 'Lagna') + ': <b>' + esc(sName(k.asc.sign)) + '</b></span>' +
-      '<span class="kpi">' + T('राशि', 'Rashi') + ': <b>' + esc(sName(k.planets.Moon.sign)) + '</b></span>' +
-      '<span class="kpi">' + T('नक्षत्र', 'Star') + ': <b>' + esc(nName(k.planets.Moon.nak)) + ' ' + k.planets.Moon.pada + '</b></span>' +
-      '<span class="kpi s">' + T('अयनांश', 'Ayanamsa') + ' <b>' + k.ayanamsa.toFixed(4) + '°</b></span></div>';
-    if (cur) {
-      h += '<div class="stats" style="margin-top:8px">';
-      h += '<div class="stat"><div class="k">' + T('महादशा', 'Mahadasha') + '</div><div class="v">' + esc(dName(cur.maha.lord)) + '</div><div class="s">' + ms2dmy(cur.maha.start, state.birth.tz) + ' – ' + ms2dmy(cur.maha.end, state.birth.tz) + '</div></div>';
-      if (cur.antar) h += '<div class="stat"><div class="k">' + T('अन्तर्दशा', 'Antardasha') + '</div><div class="v">' + esc(dName(cur.antar.lord)) + '</div><div class="s">' + ms2dmy(cur.antar.start, state.birth.tz) + ' – ' + ms2dmy(cur.antar.end, state.birth.tz) + '</div></div>';
-      h += '</div>';
-    }
-    const strong = Object.keys(sb).sort((a, b) => sb[b].rupas - sb[a].rupas)[0];
-    h += '<div class="note" style="margin-top:8px">' + T('षड्बल में सर्वाधिक बलवान', 'Strongest by shadbala') + ': <b>' + esc(gName(strong)) + '</b> (' + sb[strong].rupas.toFixed(2) + ' ' + T('रूप', 'rupas') + ')</div>';
-    if (yogas.length) h += '<div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap">' + yogas.slice(0, 6).map(y => '<span class="tag ' + (y.kind === 'dosha' ? 'r' : 'g') + '">' + esc(y.hi.split('—')[0].trim()) + '</span>').join('') + '</div>';
-    h += '<div style="margin-top:10px"><button class="btn ghost" onclick="KVApp.tab(\'kundli\')">' + T('पूरी कुंडली देखें →', 'Open full chart →') + '</button></div>';
-    h += '</div></div></div>';
-
-    el.innerHTML = _prepend + h;
-    wireBirthForm();
-    try { $$('.csbtn').forEach(b => b.addEventListener('click', () => { state.chartStyle = b.dataset.cs; renderAll(); })); } catch (e) { }
-    try { wireInstall(); wireNet(); } catch (e) { }
-    wireSaved();
+    el.innerHTML = homeTiles();
+    try { wireTiles(); } catch (e) { console.error(e); }
   }
 
-
-  /* ---------- share helpers ---------- */
-  function toast(msg) {
-    let t = document.getElementById('toast');
-    if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
-    t.textContent = msg;
-    t.classList.add('on');
-    clearTimeout(t._h);
-    t._h = setTimeout(function () { t.classList.remove('on'); }, 2400);
-  }
-
-  function panchangShareData() {
-    const s = state._pc;
-    if (!s) return null;
-    const p = s.p, tz = s.tz;
-    const rk = K.rahuKaal(s.jdRise, s.jdSet, s.wd);
-    const good = s.chog.day.filter(c => K.CHOGA_GOOD.indexOf(c.name) >= 0).slice(0, 3)
-      .map(c => hm(c.start, tz) + '–' + hm(c.end, tz) + ' (' + chName(c.name) + ')');
-    const goc = s.goc ? ('सूर्य ' + s.goc.sun + ' · चन्द्र ' + s.goc.moon + ' · गुरु ' + s.goc.jup + (s.goc.retroJup ? ' (वक्री)' : '')) : '';
-    return {
-      dateStr: dmy(s.jdRise, tz),
-      weekday: state.lang === 'hi' ? K.VAAR_HI[s.wd] : K.VAAR[s.wd],
-      place: s.place || '',
-      tithi: p.tithi.hi,
-      paksha: p.tithi.paksha === 'Shukla' ? T('शुक्ल पक्ष', 'Shukla') : T('कृष्ण पक्ष', 'Krishna'),
-      tithiEnd: hm(p.tithi.end, tz),
-      nakshatra: p.nakshatra.hi + ' · ' + T('पाद', 'pada') + ' ' + p.nakshatra.pada,
-      nakshatraSub: p.nakshatra.lord ? T('स्वामी', 'lord') + ' ' + gName(p.nakshatra.lord) : '',
-      nakEnd: hm(p.nakshatra.end, tz),
-      yoga: p.yoga.hi, yogaEnd: hm(p.yoga.end, tz),
-      karana: p.karana.hi, karanaEnd: hm(p.karana.end, tz),
-      sunrise: hm(s.jdRise, tz),
-      sunset: hm(s.jdSet, tz),
-      rahu: hm(rk.start, tz) + '–' + hm(rk.end, tz),
-      good: good,
-      bhadra: s.vishti.length ? s.vishti.map(v => hm(v.start, tz) + '–' + hm(v.end, tz)).join(', ') : '',
-      festival: (s.fests && s.fests.length) ? s.fests.map(f => state.lang === 'hi' ? f.hi : f.en).join(', ') : '',
-      muhurat: (s.muhurts && s.muhurts.length) ? (state.lang === 'hi' ? s.muhurts[0].name : s.muhurts[0].name) + ' ' + hm(s.muhurts[0].win.start, tz) + '–' + hm(s.muhurts[0].win.end, tz) : '',
-      gochar: goc,
-      samvat: 'वि.सं. ' + p.samvat.vikram + ' ' + p.samvat.nameHi + ' · शक संवत ' + p.samvat.shaka,
-      masa: p.masa.hi,
-      ritu: p.ritu.hi,
-      ayana: p.ayana === 'Uttarayana' ? 'उत्तरायण' : 'दक्षिणायन'
-    };
-  }
-
-  function shareCard() {
-    return '<div class="card"><h2><span class="dot"></span>' + T('पंचांग शेयर करें', 'Share this panchang') + '</h2>' +
-      '<div class="sharebar">' +
-      '<button class="shbtn wa" id="shWa"><span class="shdot" style="background:#25d366"></span>WhatsApp</button>' +
-      '<button class="shbtn tg" id="shTg"><span class="shdot" style="background:#29a9eb"></span>Telegram</button>' +
-      '<button class="shbtn fb" id="shFb"><span class="shdot" style="background:#1877f2"></span>Facebook</button>' +
-      '<button class="shbtn ig" id="shIg"><span class="shdot" style="background:#d62976"></span>Instagram</button>' +
-      '<button class="shbtn" id="shImg">' + T('इमेज डाउनलोड', 'Download image') + '</button>' +
-      '<button class="shbtn" id="shCopy">' + T('कैप्शन कॉपी', 'Copy caption') + '</button>' +
-      '</div>' +
-      '<div class="note" style="margin-top:9px">' +
-      T('WhatsApp, Telegram और Facebook पर ब्रांडिंग सहित पाठ भेजा जाएगा। Instagram के लिए 1080×1350 का ब्रांडेड कार्ड बनता है — मोबाइल पर सीधे शेयर हो जाता है, कम्प्यूटर पर इमेज डाउनलोड होकर कैप्शन कॉपी हो जाता है।',
-        'WhatsApp, Telegram and Facebook get branded text. For Instagram a 1080×1350 branded card is generated — shared directly on mobile, downloaded with the caption copied on desktop.') +
-      '</div></div>';
-  }
-
-  function wireShare() {
-    const d = panchangShareData();
-    if (!d) return;
-    const S = window.KVShare;
-    if (!S) return;
-    const txt = () => S.panchangText(d);
-    const fname = 'panchang-' + d.dateStr.replace(/\//g, '-') + '.png';
-    const on = (id, fn) => { const el = $('#' + id); if (el) el.addEventListener('click', fn); };
-
-    // WhatsApp / Telegram / Instagram — image first, text fallback
-    const cardShare = (network, label) => {
-      const c = document.createElement('canvas');
-      S.drawCard(c, d);
-      if (S.canWebShareFiles()) {
-        S.shareImage(c, txt(), fname)
-          .then(() => toast(T('कार्ड शेयर किया गया', 'Card shared')))
-          .catch(() => {
-            S.download(c, fname); S.copy(txt()); S.open(network, txt());
-            toast(T('कार्ड डाउनलोड हुआ, कैप्शन कॉपी — ' + label + ' में अटैच करें', 'Card downloaded, caption copied — attach it in ' + label));
-          });
-      } else {
-        S.download(c, fname);
-        S.copy(txt());
-        S.open(network, txt());
-        toast(T('कार्ड डाउनलोड हुआ व कैप्शन कॉपी — ' + label + ' में अटैच करें', 'Card downloaded and caption copied — attach it in ' + label));
-      }
-    };
-
-    on('shWa', () => cardShare('whatsapp', 'WhatsApp'));
-    on('shTg', () => cardShare('telegram', 'Telegram'));
-    on('shIg', () => cardShare('instagram', 'Instagram'));
-    on('shFb', () => S.open('facebook', txt()));
-    on('shCopy', () => S.copy(txt()).then(() => toast(T('कैप्शन कॉपी हो गया', 'Caption copied'))));
-    on('shImg', () => {
-      const c = document.createElement('canvas');
-      S.drawCard(c, d);
-      S.download(c, fname);
-      toast(T('इमेज डाउनलोड हो गई', 'Image downloaded'));
-    });
-  }
-
-
-  /* ---------- printable daily panchang ---------- */
-  function printPanchang() {
-    const s = state._pc;
-    if (!s) return;
-    const area = document.getElementById('printArea');
-    if (!area) return;
-    const p = s.p, tz = s.tz;
-    const rk = K.rahuKaal(s.jdRise, s.jdSet, s.wd);
-    const ym = K.yamaganda(s.jdRise, s.jdSet, s.wd);
-    const gl = K.gulika(s.jdRise, s.jdSet, s.wd);
-    const jdD = j => j == null ? '—' : hm(j, tz);
-    const rel = j => {
-      if (j == null) return '—';
-      if (j < s.jdRise - 0.001 || j >= s.jdNext - 0.001) return dmy(j, tz).slice(0, 5) + ' ' + hm(j, tz);
-      return hm(j, tz);
-    };
-    const tr = (a, b) => '<tr><td style="color:#8a8399">' + a + '</td><td><b>' + b + '</b></td></tr>';
-    const tIdx = p.tithi.idx % 15, isAmav = p.tithi.idx === 29;
-    const TKEYS = ['tamil', 'bengali', 'marathi', 'gujarati'];
-    const AKEYS = ['tamilAmavasya', 'bengaliAmavasya', 'marathiAmavasya', 'gujaratiAmavasya'];
-    const regTithi = TKEYS.map((k2, i) => esc(isAmav ? K.REGIONAL_TITHI[AKEYS[i]] : K.REGIONAL_TITHI[k2][tIdx])).join(' · ');
-    const regNak = TKEYS.map(k2 => esc(K.REGIONAL_NAK[k2][p.nakshatra.idx])).join(' · ');
-
-    let h = '<div class="card rep-page">' +
-      '<div class="rep-head"><span>' + esc(KVShare.BRAND.name) + ' — दैनिक पंचांग</span><span>' + esc(KVShare.BRAND.site) + '</span></div>' +
-      '<div style="text-align:center;margin:6px 0 14px">' +
-      '<div style="font-size:22px;font-weight:800">' + dmy(s.jdRise, tz) + ' · ' + esc(state.lang === 'hi' ? K.VAAR_HI[s.wd] : K.VAAR[s.wd]) + '</div>' +
-      '<div style="font-size:13px;color:#6b6485">' + esc(s.place || '') + (s.place ? ' · ' : '') + 'वि.सं. ' + p.samvat.vikram + ' ' + p.samvat.nameHi + ' · शक ' + p.samvat.shaka + '</div></div>';
-
-    h += '<div class="two" style="gap:16px">';
-    h += '<div><table><tbody>' +
-      tr('तिथि', esc(p.tithi.hi) + ' (' + (p.tithi.paksha === 'Shukla' ? 'शुक्ल' : 'कृष्ण') + ')') +
-      tr('आरंभ – समाप्ति', rel(p.tithi.start) + ' – ' + rel(p.tithi.end)) +
-      tr('नक्षत्र', esc(p.nakshatra.hi) + ' पाद ' + p.nakshatra.pada) +
-      tr('आरंभ – समाप्ति', rel(p.nakshatra.start) + ' – ' + rel(p.nakshatra.end)) +
-      tr('योग', esc(p.yoga.hi) + ' (' + rel(p.yoga.end) + ' तक)') +
-      tr('करण', esc(p.karana.hi) + ' (' + rel(p.karana.end) + ' तक)') +
-      tr('पक्ष / मास', (p.tithi.paksha === 'Shukla' ? 'शुक्ल' : 'कृष्ण') + ' · ' + esc(p.masa.hi)) +
-      tr('ऋतु / अयन', esc(p.ritu.hi) + ' · ' + (p.ayana === 'Uttarayana' ? 'उत्तरायण' : 'दक्षिणायन')) +
-      tr('क्षेत्रीय तिथि', regTithi) +
-      tr('क्षेत्रीय नक्षत्र', regNak) +
-      '</tbody></table></div>';
-
-    h += '<div><table><tbody>' +
-      tr('सूर्योदय', jdD(s.jdRise)) + tr('सूर्यास्त', jdD(s.jdSet)) +
-      tr('दिनमान', Math.floor((s.jdSet - s.jdRise) * 24) + 'h ' + Math.round(((s.jdSet - s.jdRise) * 24 % 1) * 60) + 'm') +
-      tr('रात्रिमान', Math.floor((s.jdNext - s.jdSet) * 24) + 'h ' + Math.round(((s.jdNext - s.jdSet) * 24 % 1) * 60) + 'm') +
-      tr('राहु काल', jdD(rk.start) + ' – ' + jdD(rk.end)) +
-      tr('यमगण्ड', jdD(ym.start) + ' – ' + jdD(ym.end)) +
-      tr('गुलिक', jdD(gl.start) + ' – ' + jdD(gl.end)) +
-      tr('भद्रा (विष्टि)', s.vishti.length ? s.vishti.map(v => jdD(v.start) + '–' + jdD(v.end)).join(', ') : 'आज नहीं') +
-      tr('सूर्य / चन्द्र राशि', esc(sName(p.sunSign)) + ' · ' + esc(sName(p.moonSign))) +
-      (s.goc ? tr('गोचर', 'सूर्य ' + esc(s.goc.sun) + ' · चन्द्र ' + esc(s.goc.moon) + ' · गुरु ' + esc(s.goc.jup)) : '') +
-      '</tbody></table></div></div>';
-
-    // choghadiya
-    const grid = (arr, label) => '<div style="font-size:10px;font-weight:700;color:#8a8399;text-transform:uppercase;letter-spacing:.4px;margin:8px 0 4px">' + label + '</div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:4px">' + arr.map(c =>
-        '<span style="font-size:10.5px;border:1px solid ' + (K.CHOGA_GOOD.includes(c.name) ? '#9fd6b6' : '#e3c9c7') + ';background:' +
-        (K.CHOGA_GOOD.includes(c.name) ? '#eef8f2' : '#fdf0ef') + ';border-radius:5px;padding:2px 6px">' +
-        esc(chName(c.name)) + ' ' + jdD(c.start) + '–' + jdD(c.end) + '</span>').join('') + '</div>';
-    h += grid(s.chog.day, 'चौघड़िया — दिन') + grid(s.chog.night, 'चौघड़िया — रात्रि');
-
-    if (s.fests && s.fests.length) {
-      h += '<div style="margin-top:10px;font-size:12px"><b>त्योहार / व्रत:</b> ' + s.fests.map(f => esc(f.hi)).join(', ') + '</div>';
-    }
-    if (s.muhurts && s.muhurts.length) {
-      h += '<div style="margin-top:6px;font-size:12px"><b>शुभ मुहूर्त:</b> ' +
-        s.muhurts.slice(0, 6).map(m2 => esc(m2.name) + ' ' + jdD(m2.win.start) + '–' + jdD(m2.win.end)).join(' · ') + '</div>';
-    }
-    h += '<div style="margin-top:14px;border-top:1px solid #ddd;padding-top:6px;font-size:9.5px;color:#8a8399;text-align:center">' +
-      'Swiss Ephemeris 2.10.03 · लाहिड़ी अयनांश · ' + esc(KVShare.BRAND.site) + '</div></div>';
-
-    area.innerHTML = h;
-    document.body.classList.add('printing-panchang');
-    window.print();
-    setTimeout(() => document.body.classList.remove('printing-panchang'), 900);
-  }
-
-  /* ================= PANCHANG ================= */
-  /* ---------- today's muhurats & festivals ---------- */
   function dayMuhurats(info, chog, rk) {
     const wins = chog.day.concat(chog.night).filter(w =>
       K.CHOGA_GOOD.indexOf(w.name) >= 0 && !(w.start < rk.end && w.end > rk.start));
@@ -10251,6 +10322,141 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
   }
 
   /* ================= PANCHANG ================= */
+  /* ---------- share helpers ---------- */
+  function toast(msg) {
+    let t = document.getElementById('toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+
+  function panchangShareData() {
+    const s = state._pc;
+    if (!s) return null;
+    const p = s.p, tz = s.tz;
+    const rk = K.rahuKaal(s.jdRise, s.jdSet, s.wd);
+    const good = s.chog.day.filter(c => K.CHOGA_GOOD.indexOf(c.name) >= 0).slice(0, 3)
+      .map(c => hm(c.start, tz) + '–' + hm(c.end, tz) + ' (' + chName(c.name) + ')');
+    const goc = s.goc ? ('सूर्य ' + s.goc.sun + ' · चन्द्र ' + s.goc.moon + ' · गुरु ' + s.goc.jup + (s.goc.retroJup ? ' (वक्री)' : '')) : '';
+    return {
+      dateStr: dmy(s.jdRise, tz),
+      weekday: state.lang === 'hi' ? K.VAAR_HI[s.wd] : K.VAAR[s.wd],
+      place: s.place || '',
+      tithi: p.tithi.hi,
+      paksha: p.tithi.paksha === 'Shukla' ? T('शुक्ल पक्ष', 'Shukla') : T('कृष्ण पक्ष', 'Krishna'),
+      tithiEnd: hm(p.tithi.end, tz),
+      nakshatra: p.nakshatra.hi + ' · ' + T('पाद', 'pada') + ' ' + p.nakshatra.pada,
+      nakshatraSub: p.nakshatra.lord ? T('स्वामी', 'lord') + ' ' + gName(p.nakshatra.lord) : '',
+      nakEnd: hm(p.nakshatra.end, tz),
+      yoga: p.yoga.hi, yogaEnd: hm(p.yoga.end, tz),
+      karana: p.karana.hi, karanaEnd: hm(p.karana.end, tz),
+      sunrise: hm(s.jdRise, tz),
+      sunset: hm(s.jdSet, tz),
+      rahu: hm(rk.start, tz) + '–' + hm(rk.end, tz),
+      good: good,
+      bhadra: s.vishti.length ? s.vishti.map(v => hm(v.start, tz) + '–' + hm(v.end, tz)).join(', ') : '',
+      festival: (s.fests && s.fests.length) ? s.fests.map(f => state.lang === 'hi' ? f.hi : f.en).join(', ') : '',
+      muhurat: (s.muhurts && s.muhurts.length) ? (state.lang === 'hi' ? s.muhurts[0].name : s.muhurts[0].name) + ' ' + hm(s.muhurts[0].win.start, tz) + '–' + hm(s.muhurts[0].win.end, tz) : '',
+      gochar: goc,
+      samvat: 'वि.सं. ' + p.samvat.vikram + ' ' + p.samvat.nameHi + ' · शक संवत ' + p.samvat.shaka,
+      masa: p.masa.hi,
+      ritu: p.ritu.hi,
+      ayana: p.ayana === 'Uttarayana' ? 'उत्तरायण' : 'दक्षिणायन'
+    };
+  }
+
+  function shareCard() {
+    return '<div class="card"><h2><span class="dot"></span>' + T('पंचांग शेयर करें', 'Share this panchang') + '</h2>' +
+      '<div class="sharebar">' +
+      '<button class="shbtn wa" id="shWa"><span class="shdot" style="background:#25d366"></span>WhatsApp</button>' +
+      '<button class="shbtn tg" id="shTg"><span class="shdot" style="background:#29a9eb"></span>Telegram</button>' +
+      '<button class="shbtn fb" id="shFb"><span class="shdot" style="background:#1877f2"></span>Facebook</button>' +
+      '<button class="shbtn ig" id="shIg"><span class="shdot" style="background:#d62976"></span>Instagram</button>' +
+      '<button class="shbtn" id="shImg">' + T('इमेज डाउनलोड', 'Download image') + '</button>' +
+      '<button class="shbtn" id="shCopy">' + T('कैप्शन कॉपी', 'Copy caption') + '</button>' +
+      '</div>' +
+      '<div class="note" style="margin-top:9px">' +
+      T('WhatsApp, Telegram और Facebook पर ब्रांडिंग सहित पाठ भेजा जाएगा। Instagram के लिए 1080×1350 का ब्रांडेड कार्ड बनता है — मोबाइल पर सीधे शेयर हो जाता है, कम्प्यूटर पर इमेज डाउनलोड होकर कैप्शन कॉपी हो जाता है।',
+        'WhatsApp, Telegram and Facebook get branded text. For Instagram a 1080×1350 branded card is generated — shared directly on mobile, downloaded with the caption copied on desktop.') +
+      '</div></div>';
+  }
+
+  function wireShare() {
+    const d = panchangShareData();
+    if (!d) return;
+    const S = window.KVShare;
+    if (!S) return;
+    const txt = () => S.panchangText(d);
+    const fname = 'panchang-' + d.dateStr.replace(/\//g, '-') + '.png';
+    const on = (id, fn) => { const el = $('#' + id); if (el) el.addEventListener('click', fn); };
+
+    // WhatsApp / Telegram / Instagram — image first, text fallback
+    const cardShare = (network, label) => {
+      const c = document.createElement('canvas');
+      S.drawCard(c, d);
+      if (S.canWebShareFiles()) {
+        S.shareImage(c, txt(), fname)
+          .then(() => toast(T('कार्ड शेयर किया गया', 'Card shared')))
+          .catch(() => {
+            S.download(c, fname); S.copy(txt()); S.open(network, txt());
+            toast(T('कार्ड डाउनलोड हुआ, कैप्शन कॉपी — ' + label + ' में अटैच करें', 'Card downloaded, caption copied — attach it in ' + label));
+          });
+      } else {
+        S.download(c, fname);
+        S.copy(txt());
+        S.open(network, txt());
+        toast(T('कार्ड डाउनलोड हुआ व कैप्शन कॉपी — ' + label + ' में अटैच करें', 'Card downloaded and caption copied — attach it in ' + label));
+      }
+    };
+
+    on('shWa', () => cardShare('whatsapp', 'WhatsApp'));
+    on('shTg', () => cardShare('telegram', 'Telegram'));
+    on('shIg', () => cardShare('instagram', 'Instagram'));
+    on('shFb', () => S.open('facebook', txt()));
+    on('shCopy', () => S.copy(txt()).then(() => toast(T('कैप्शन कॉपी हो गया', 'Caption copied'))));
+    on('shImg', () => {
+      const c = document.createElement('canvas');
+      S.drawCard(c, d);
+      S.download(c, fname);
+      toast(T('इमेज डाउनलोड हो गई', 'Image downloaded'));
+    });
+  }
+
+  function renderBirth() {
+    const el = document.getElementById('panel-birth');
+    if (!el) return;
+    el.innerHTML = '<div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+      '<button class="btn ghost" id="birthBack" style="padding:7px 13px">← ' + T('वापस', 'Back') + '</button>' +
+      '<b style="font-size:14px">' + T('जन्म विवरण भरें', 'Enter birth details') + '</b>' +
+      '<span class="note" style="margin:0">' + T('ये विवरण आपके ब्राउज़र में ही रहते हैं', 'Stays in your browser only') + '</span></div>' +
+      birthForm() +
+      (getKundli() ? '<div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
+        '<span class="note" style="margin:0">' + T('पुराने विवरण से सीधे देखना है?', 'Want to open with the saved details?') + '</span>' +
+        '<button class="btn ghost" id="birthSkip">' + T('इसी विवरण से देखें →', 'View with these details →') + '</button></div>' : '');
+    wireBirthForm();
+    const sk = document.getElementById('birthSkip');
+    if (sk) sk.addEventListener('click', () => {
+      const dest = state.pendingTab || 'kundli';
+      if (state.pendingSub) state.kTab = state.pendingSub;
+      state.pendingTab = null; state.pendingSub = null;
+      activateTab(dest);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    const bb = document.getElementById('birthBack');
+    if (bb) bb.addEventListener('click', () => activateTab('home'));
+    const go = document.getElementById('bGo');
+    if (go) go.addEventListener('click', () => {
+      setTimeout(() => {
+        const dest = state.pendingTab || 'kundli';
+        if (state.pendingSub) state.kTab = state.pendingSub;
+        state.pendingTab = null; state.pendingSub = null;
+        if (getKundli()) { activateTab(dest); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      }, 150);
+    });
+  }
+
   function renderPanchang() {
     const el = $('#panel-panchang');
     const pc = state.pc;
@@ -11322,7 +11528,7 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
     const tz = k.tz;
 
     let h = '<div class="card"><h2><span class="dot"></span>' + T('केपी (कृष्णमूर्ति पद्धति)', 'KP — Krishnamurti Paddhati') +
-      ' <button class="btn ghost noprint" style="margin-left:auto;padding:5px 11px;font-size:12px" onclick="KVApp.tab(\'home\')">' + T('विवरण बदलें', 'Edit') + '</button>' +
+      ' <button class="btn ghost noprint" style="margin-left:auto;padding:5px 11px;font-size:12px" onclick="KVApp.birth()">' + T('विवरण बदलें', 'Edit') + '</button>' +
       '<button class="btn noprint" style="padding:5px 11px;font-size:12px" onclick="KVApp.printVarshphal()">' + T('PDF बनाएँ', 'Make PDF') + '</button></h2>';
     h += '<div class="kpis"><span class="kpi s">' + T('अयनांश', 'Ayanamsa') + ': <b>KP (Krishnamurti) ' + kp.ayanamsa.toFixed(4) + '°</b></span>' +
       '<span class="kpi">' + T('भाव पद्धति', 'Houses') + ': <b>Placidus</b></span>' +
@@ -11576,7 +11782,7 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
     if (!k) { el.innerHTML = '<div class="card">' + T('जन्म विवरण होम टैब में भरें।', 'Fill birth details on the Home tab.') + '</div>'; return; }
     const tz = k.tz, nowMs = Date.now();
     let h = '<div class="card"><h2><span class="dot"></span>' + T('फलादेश', 'Predictions') +
-      ' <button class="btn ghost" style="margin-left:auto;padding:5px 11px;font-size:12px" onclick="KVApp.tab(\'home\')">' + T('विवरण बदलें', 'Edit details') + '</button>' +
+      ' <button class="btn ghost" style="margin-left:auto;padding:5px 11px;font-size:12px" onclick="KVApp.birth()">' + T('विवरण बदलें', 'Edit details') + '</button>' +
       '<button class="btn noprint" style="padding:5px 11px;font-size:12px" onclick="KVApp.printKundli()">' + T('PDF प्रिंट / सहेजें', 'Print / Save PDF') + '</button></h2>';
     h += '<div class="kpis"><span class="kpi">' + T('लग्न', 'Lagna') + ': <b>' + esc(sName(k.asc.sign)) + '</b></span>' +
       '<span class="kpi">' + T('राशि', 'Rashi') + ': <b>' + esc(sName(k.planets.Moon.sign)) + '</b></span>' +
@@ -11763,7 +11969,7 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
         'These readings are an automatic composition from classical significations and the Laghu Parashari rules — not a verbatim quotation of any text. Consult a qualified astrologer for important decisions.') + '</div></div>';
 
     el.innerHTML = h;
-    wireTransitDate();
+    try { phalDash(el); } catch (e) { console.error(e); }
   }
 
   /* ================= KUNDLI ================= */
@@ -11776,7 +11982,7 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
 
     // header
     h += '<div class="card"><h2><span class="dot"></span>' + esc(k.name || T('जन्म कुंडली', 'Birth chart')) +
-      ' <button class="btn ghost" style="margin-left:auto;padding:5px 11px;font-size:12px" onclick="KVApp.tab(\'home\')">' + T('विवरण बदलें', 'Edit details') + '</button>' +
+      ' <button class="btn ghost" style="margin-left:auto;padding:5px 11px;font-size:12px" onclick="KVApp.birth()">' + T('विवरण बदलें', 'Edit details') + '</button>' +
       '<button class="btn noprint" style="padding:5px 11px;font-size:12px" onclick="KVApp.printKundli()">' + T('PDF प्रिंट / सहेजें', 'Print / Save PDF') + '</button></h2>';
     h += '<div class="kpis">' +
       '<span class="kpi">' + T('लग्न', 'Lagna') + ': <b>' + esc(sName(k.asc.sign)) + ' ' + K.fmtDMS(k.asc.sid) + '</b></span>' +
@@ -11946,6 +12152,64 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
     return h;
   }
 
+  /* ---------- faladesh dashboard: section tabs ---------- */
+  const PHAL_SECTIONS = [
+    ['summary', 'सारांश', 'Summary'], ['grah', 'ग्रह फल', 'Planets'],
+    ['bhava', 'भाव फल', 'Houses'], ['dasha', 'दशा फल', 'Dashas'],
+    ['gochar', 'गोचर', 'Transit'], ['yoga', 'योग एवं दोष', 'Yogas'],
+    ['upay', 'उपाय', 'Remedies'], ['din', 'शुभ दिन', 'Good days']
+  ];
+  const PHAL_RULES = [
+    ['grah', ['ग्रह फल', 'ग्रह भाव-फल', 'ग्रह युति', 'युति फल']],
+    ['bhava', ['भाव फल', 'भाव विचार', 'भावेश', 'दृष्टि-फल', 'जैमिनी']],
+    ['dasha', ['दशा-फल', 'अन्तर्दशा', 'दशा फल']],
+    ['gochar', ['गोचर', 'संक्रमण', 'transit']],
+    ['yoga', ['योग एवं दोष', 'योग']],
+    ['upay', ['उपाय', 'रत्न', 'लल किताब']],
+    ['din', ['शुभ दिन', 'शुभ दिन']]
+  ];
+  function phalSecOf(h) {
+    for (const r of PHAL_RULES) for (const w of r[1]) if (h.indexOf(w) >= 0) return r[0];
+    return 'summary';
+  }
+  function phalDash(el) {
+    if (el.querySelector('.psub')) return;
+    const cards = Array.prototype.slice.call(el.querySelectorAll(':scope > .card'));
+    if (!cards.length) return;
+    const buckets = {};
+    cards.forEach(c => {
+      const hd = c.querySelector('h2');
+      const key = phalSecOf(hd ? hd.textContent : '');
+      (buckets[key] = buckets[key] || []).push(c);
+    });
+    const active = state.pTab && PHAL_SECTIONS.some(x => x[0] === state.pTab) ? state.pTab : 'summary';
+    const bar = document.createElement('div');
+    bar.className = 'ksub psub noprint';
+    bar.innerHTML = PHAL_SECTIONS.map(x => '<button data-p="' + x[0] + '"' + (x[0] === active ? ' class="on"' : '') + '>' +
+      (state.lang === 'hi' ? x[1] : x[2]) + '</button>').join('');
+    el.insertBefore(bar, el.firstChild);
+
+    const holder = document.createElement('div');
+    PHAL_SECTIONS.forEach(x => {
+      const sec = document.createElement('div');
+      sec.className = 'ksec psec';
+      sec.dataset.p = x[0];
+      (buckets[x[0]] || []).forEach(c => sec.appendChild(c));
+      if (!sec.children.length) sec.innerHTML = '<div class="card"><div class="note">' +
+        T('इस विभाग में कोई जानकारी उपलब्ध नहीं।', 'Nothing to show here.') + '</div></div>';
+      holder.appendChild(sec);
+    });
+    el.appendChild(holder);
+
+    const show = key => {
+      state.pTab = key;
+      Array.prototype.forEach.call(holder.children, c => c.classList.toggle('on', c.dataset.p === key));
+      Array.prototype.forEach.call(bar.children, b => b.classList.toggle('on', b.dataset.p === key));
+    };
+    Array.prototype.forEach.call(bar.children, b => b.addEventListener('click', () => show(b.dataset.p)));
+    show(active);
+  }
+
   /* ---------- kundli dashboard: 14 sub-tabs ---------- */
   const KDASH = [
     ['overview', 'सारांश', 'Overview'], ['birth', 'जन्म विवरण', 'Birth details'],
@@ -11987,7 +12251,7 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
     if (!buckets.nav) buckets.nav = mk(navamshaCard(k));
     if (!buckets.yoga) buckets.yoga = mk(yogaMiniCard(k));
     if (!buckets.kp) buckets.kp = mk(kpMiniCard(k));
-    if (!buckets.phal) buckets.phal = mk(phalMiniCard(k));
+    buckets.phal = mk(phalMiniCard(k)).concat(buckets.phal || []);
     // overview also carries a copy of the charts, so it never looks empty
     try {
       if (buckets.lagna && buckets.lagna[0]) {
@@ -12011,6 +12275,12 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
       (buckets[x[0]] || []).forEach(c => sec.appendChild(c));
       if (!sec.children.length) sec.innerHTML = '<div class="card"><div class="note">' + T('इस विभाग में कोई जानकारी उपलब्ध नहीं।', 'Nothing to show here.') + '</div></div>';
       holder.appendChild(sec);
+    });
+    // sweep up any card that was not classified — otherwise it stays as a direct
+    // child of the panel and shows above every sub-tab
+    Array.prototype.slice.call(el.querySelectorAll(':scope > .card')).forEach(c => {
+      const first = holder.firstElementChild;
+      if (first) first.appendChild(c);
     });
     el.appendChild(holder);
 
@@ -12219,7 +12489,7 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
     const thisYear = new Date().getFullYear();
     if (!state.varsh.year) state.varsh.year = Math.max(1, thisYear - A.dateParts(k.jd).year);
     let h = '<div class="card"><h2><span class="dot"></span>' + T('वर्षफल (ताजिक)', 'Varshphal (Tajik annual chart)') +
-      ' <button class="btn ghost" style="margin-left:auto;padding:5px 11px;font-size:12px" onclick="KVApp.tab(\'home\')">' + T('विवरण बदलें', 'Edit') + '</button>' +
+      ' <button class="btn ghost" style="margin-left:auto;padding:5px 11px;font-size:12px" onclick="KVApp.birth()">' + T('विवरण बदलें', 'Edit') + '</button>' +
       '<button class="btn noprint" style="padding:5px 11px;font-size:12px" onclick="KVApp.printVarshphal()">' + T('PDF बनाएँ', 'Make PDF') + '</button></h2>';
     h += '<div class="form"><div class="field"><label>' + T('कौन सा वर्ष', 'Year of life') + '</label><select id="vsYear">' +
       Array.from({ length: 100 }, (_, i) => i + 1).map(y => '<option value="' + y + '"' + (y === state.varsh.year ? ' selected' : '') + '>' + y + ' — ' + (A.dateParts(k.jd).year + y) + '</option>').join('') +
@@ -12755,9 +13025,9 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
     home: () => renderHome(), panchang: () => renderPanchang(), kundli: () => renderKundli(),
     milan: () => renderMilan(), varshphal: () => renderVarshphal(), muhurat: () => renderMuhurat(),
     calendar: () => renderCalendar(), numerology: () => renderNumerology(), phal: () => renderPhal(),
-    kp: () => renderKP(), report: () => renderReport()
+    kp: () => renderKP(), report: () => renderReport(), birth: () => renderBirth()
   };
-  const dirtyTabs = { home: true, panchang: true, kundli: true, phal: true, kp: true, milan: true, varshphal: true, muhurat: true, calendar: true, numerology: true, report: true };
+  const dirtyTabs = { home: true, birth: true, panchang: true, kundli: true, phal: true, kp: true, milan: true, varshphal: true, muhurat: true, calendar: true, numerology: true, report: true };
 
   const SKEL = { kundli: 3, phal: 3, milan: 2, varshphal: 2 };
   function skeletonHTML(n) {
@@ -12829,6 +13099,92 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
     });
   }
 
+  const DRAWER = [
+    { hi: 'मुख्य', items: [['home', 'होम', 'kundli'], ['panchang', 'दैनिक पंचांग', 'panchang'], ['kundli', 'जन्म कुंडली', 'kundli']] },
+    { hi: 'विश्लेषण', items: [['phal', 'फलादेश', 'phal'], ['kp', 'KP विश्लेषण', 'kp'], ['varshphal', 'वर्षफल', 'varsh'], ['milan', 'कुंडली मिलान', 'milan']] },
+    { hi: 'पंचांग एवं गणना', items: [['calendar', 'हिन्दू कैलेंडर', 'calendar'], ['muhurat', 'मुहूर्त', 'muhurat'], ['numerology', 'अंक ज्योतिष', 'num']] },
+    { hi: 'रिपोर्ट', items: [['report', 'PDF रिपोर्ट', 'report']] }
+  ];
+  function setTheme(t) {
+    state.theme = t;
+    document.body.classList.toggle('theme-gold', t === 'gold');
+    try { localStorage.setItem('kv_theme', t); } catch (e) { }
+    renderAll();
+  }
+
+  const SEARCH_ITEMS = [
+    { t: 'जन्म कुंडली', k: 'kundli', tab: 'kundli', ico: 'kundli', need: 1 },
+    { t: 'दैनिक पंचांग', k: 'panchang', tab: 'panchang', ico: 'panchang' },
+    { t: 'हिन्दू कैलेंडर', k: 'calendar', tab: 'calendar', ico: 'calendar' },
+    { t: 'मुहूर्त', k: 'muhurat', tab: 'muhurat', ico: 'muhurat' },
+    { t: 'फलादेश', k: 'phal', tab: 'phal', ico: 'phal', need: 1 },
+    { t: 'कुंडली मिलान', k: 'milan', tab: 'milan', ico: 'milan', need: 1 },
+    { t: 'वर्षफल', k: 'varshphal', tab: 'varshphal', ico: 'varsh', need: 1 },
+    { t: 'KP विश्लेषण', k: 'kp', tab: 'kp', ico: 'kp', need: 1 },
+    { t: 'अंक ज्योतिष', k: 'numerology', tab: 'numerology', ico: 'num' },
+    { t: 'नवांश कुंडली', k: 'nav', tab: 'kundli', sub: 'nav', ico: 'varga', need: 1 },
+    { t: 'ग्रह स्थिति', k: 'planets', tab: 'kundli', sub: 'planets', ico: 'gochar', need: 1 },
+    { t: 'भाव विश्लेषण', k: 'bhava', tab: 'kundli', sub: 'bhava', ico: 'kundli', need: 1 },
+    { t: 'षोडशवर्ग', k: 'varga', tab: 'kundli', sub: 'shodash', ico: 'varga', need: 1 },
+    { t: 'षड्बल', k: 'bala', tab: 'kundli', sub: 'bala', ico: 'bala', need: 1 },
+    { t: 'महादशा एवं अंतर्दशा', k: 'dasha', tab: 'kundli', sub: 'dasha', ico: 'dasha', need: 1 },
+    { t: 'योग एवं दोष', k: 'yoga', tab: 'kundli', sub: 'yoga', ico: 'yoga', need: 1 },
+    { t: 'PDF रिपोर्ट', k: 'report', tab: 'report', ico: 'report', need: 1 }
+  ];
+
+  function openSearch() {
+    const w = document.getElementById('searchWrap');
+    if (w) { w.classList.add('open'); const i = document.getElementById('searchInput'); if (i) { i.value = ''; i.focus(); } renderSearch(''); }
+  }
+  function closeSearch() { const w = document.getElementById('searchWrap'); if (w) w.classList.remove('open'); }
+  function renderSearch(q) {
+    const box = document.getElementById('searchResults');
+    if (!box) return;
+    const ql = (q || '').trim().toLowerCase();
+    const list = SEARCH_ITEMS.filter(x => !ql || x.t.toLowerCase().indexOf(ql) >= 0 || x.k.indexOf(ql) >= 0);
+    if (!list.length) { box.innerHTML = '<div class="sempty">कोई सुविधा नहीं मिली</div>'; return; }
+    box.innerHTML = list.map(x => '<button class="sres" data-tab="' + x.tab + '" data-sub="' + (x.sub || '') + '" data-need="' + (x.need || 0) + '">' +
+      '<span class="ic">' + (ICO[x.ico] || '') + '</span>' + x.t + '</button>').join('');
+    Array.prototype.forEach.call(box.children, b => b.addEventListener('click', () => {
+      closeSearch();
+      if (b.dataset.need === '1' && !state.generated) {
+        activateTab('home');
+        const f = document.getElementById('birthFormCard');
+        if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.classList.add('flash'); setTimeout(() => f.classList.remove('flash'), 1400); }
+        toast(T('पहले जन्म विवरण भरें', 'Fill the birth details first'));
+        return;
+      }
+      openFeature(b.dataset.tab, b.dataset.sub || null);
+    }));
+  }
+
+  function openDrawer() {
+    const l = document.getElementById('drawList');
+    if (l) {
+      l.innerHTML = DRAWER.map(g => '<div class="dw-grp">' + g.hi + '</div>' +
+        g.items.map(it => '<button class="dw-item' + (state.tab === it[0] ? ' on' : '') + '" data-tab="' + it[0] + '">' +
+          '<span class="ic">' + (ICO[it[2]] || '') + '</span>' + it[1] + '</button>').join('')).join('');
+      const extra = '<div class="dw-grp">सेटिंग्स</div>' +
+        '<button class="dw-item" id="dwTheme"><span class="ic">◐</span>' + T('थीम बदलें (हरा / काला-सोना)', 'Change theme') + '</button>' +
+        '<button class="dw-item" id="dwLang"><span class="ic">अ</span>' + T('भाषा बदलें', 'Language') + '</button>' +
+        '<button class="dw-item" id="dwAbout"><span class="ic">ⓘ</span>' + T('कुंडली विज्ञान के बारे में', 'About') + '</button>' +
+        '<a class="dw-item" href="https://saralsanskrit.in/" target="_blank" rel="noopener" style="text-decoration:none"><span class="ic">↗</span>SaralSanskrit.in</a>';
+      l.insertAdjacentHTML('beforeend', extra);
+      const dt = document.getElementById('dwTheme');
+      if (dt) dt.addEventListener('click', () => { setTheme(state.theme === 'gold' ? 'green' : 'gold'); closeDrawer(); });
+      const dl = document.getElementById('dwLang');
+      if (dl) dl.addEventListener('click', () => { const b = document.getElementById('langBtn'); if (b) b.click(); closeDrawer(); });
+      const da = document.getElementById('dwAbout');
+      if (da) da.addEventListener('click', () => { closeDrawer(); activateTab('home'); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); });
+      $$('#drawList .dw-item').forEach(b => b.addEventListener('click', () => {
+        closeDrawer(); openFeature(b.dataset.tab);
+      }));
+    }
+    const w = document.getElementById('drawWrap');
+    if (w) w.classList.add('open');
+  }
+  function closeDrawer() { const w = document.getElementById('drawWrap'); if (w) w.classList.remove('open'); }
+
   function openSheet() {
     const g = $('#sheetGrid');
     if (g) {
@@ -12838,7 +13194,7 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
         '</div></div>'
       ).join('');
       $$('#sheetGrid button').forEach(b => b.addEventListener('click', () => {
-        activateTab(b.dataset.tab); closeSheet(); window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeSheet(); openFeature(b.dataset.tab);
       }));
     }
     const w = $('#sheetWrap');
@@ -12848,36 +13204,31 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
 
   const TAB_ORDER = ['home', 'panchang', 'kundli', 'phal', 'kp', 'milan', 'varshphal', 'muhurat', 'calendar', 'numerology', 'report'];
 
-  // swipe left / right to move between tabs on touch devices
-  (function swipeTabs() {
-    let sx = 0, sy = 0, tracking = false;
-    document.addEventListener('touchstart', e => {
-      if (e.touches.length !== 1) { tracking = false; return; }
-      const t = e.target;
-      if (t.closest('.scroll, .chartwrap, table, .sheetwrap, input, select, .bnav, nav.tabs')) { tracking = false; return; }
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
-    }, { passive: true });
-    document.addEventListener('touchend', e => {
-      if (!tracking) return;
-      tracking = false;
-      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
-      const i = TAB_ORDER.indexOf(state.tab);
-      if (i < 0) return;
-      const j = dx < 0 ? i + 1 : i - 1;
-      if (j < 0 || j >= TAB_ORDER.length) return;
-      activateTab(TAB_ORDER[j]);
+  const NEED_CHART = { kundli: 1, phal: 1, milan: 1, varshphal: 1, kp: 1, report: 1 };
+  function openFeature(tab, sub) {
+    if (NEED_CHART[tab]) {
+      state.pendingTab = tab;
+      state.pendingSub = sub || null;
+      activateTab('birth');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, { passive: true });
-  })();
+      return;
+    }
+    if (sub) state.kTab = sub;
+    activateTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function openBirth() {
+    state.pendingTab = state.pendingTab || null;
+    activateTab('birth');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   function activateTab(name) {
     $$('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     $$('#bnav button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-    const swap = () => { $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name)); };
-    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.startViewTransition(swap);
-    } else { swap(); }
+    // switch panels synchronously — the view-transition API is skipped because it
+    // defers the callback and can leave the old panel on screen
+    $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
     state.tab = name;
     if (history.replaceState) history.replaceState(null, '', '#' + name);
     if (dirtyTabs[name]) renderTab(name);
@@ -12918,6 +13269,15 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
       dot.textContent = on ? '●' : '○';
     };
     window.addEventListener('online', upd); window.addEventListener('offline', upd); upd();
+  }
+
+  function detachOverlays() {
+    try {
+      ['drawWrap', 'sheetWrap', 'searchWrap'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.parentNode !== document.body) document.body.appendChild(el);
+      });
+    } catch (e) { }
   }
 
   async function boot() {
@@ -12964,6 +13324,8 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
       if (window.ResizeObserver) { try { new ResizeObserver(postH).observe(document.body); } catch (e) { } }
       document.addEventListener('click', () => setTimeout(postH, 400), true);
     }
+    try { if (localStorage.getItem('kv_generated') === '1') state.generated = true; } catch (e) { }
+    try { const th = localStorage.getItem('kv_theme'); if (th === 'gold') { state.theme = 'gold'; document.body.classList.add('theme-gold'); } } catch (e) { }
     try { if (localStorage.getItem('kv_wm') === '1') { document.body.classList.add('rep-watermark'); state.watermark = true; } } catch (e) { }
     // legacy charts were stored with the Placidus default — move them to whole-sign
     try {
@@ -12981,13 +13343,19 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
     state.cal.city = 0; state.cal.lat = CITIES[0][2]; state.cal.lon = CITIES[0][3]; state.cal.tz = 5.5;
     $('#boot').style.display = 'none';
     $('#panels').style.display = 'block';
+    // paint the home tiles immediately — they need no engine, and waiting for
+    // the WASM boot left a blank home page on slower phones
+    try { renderHome(); dirtyTabs.home = false; } catch (e) { }
 
-    $$('#tabs button').forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+    $$('#tabs button').forEach(b => b.addEventListener('click', () => openFeature(b.dataset.tab)));
     // bottom navigation (mobile)
-    $$('#bnav button[data-tab]').forEach(b => b.addEventListener('click', () => {
-      activateTab(b.dataset.tab);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }));
+    $$('#bnav button[data-tab]').forEach(b => b.addEventListener('click', () => openFeature(b.dataset.tab)));
+    const hb = $('#hambBtn'); if (hb) hb.addEventListener('click', openDrawer);
+    const sb = $('#searchBtn'); if (sb) sb.addEventListener('click', openSearch);
+    const si = $('#searchInput'); if (si) si.addEventListener('input', () => renderSearch(si.value));
+    const sw2 = $('#searchWrap'); if (sw2) sw2.addEventListener('click', e => { if (e.target === sw2) closeSearch(); });
+    const dc = $('#drawClose'); if (dc) dc.addEventListener('click', closeDrawer);
+    const dw = $('#drawWrap'); if (dw) dw.addEventListener('click', e => { if (e.target === dw) closeDrawer(); });
     const moreBtn = $('#bnavMore');
     if (moreBtn) moreBtn.addEventListener('click', openSheet);
     const sw = $('#sheetWrap');
@@ -13069,13 +13437,25 @@ window.SWE_WASM_B64="AGFzbQEAAAAB9wNBYAN/f38Bf2ABfwF/YAJ/fwF/YAF8AXxgBXx/f39/AX9
       }).catch(() => { });
     }
     try { await window.KVProfiles.init(); } catch (e) { }
+    detachOverlays();
     renderTab(start);
+    // safety net — never leave the home panel blank
+    try {
+      const hp = document.getElementById('panel-home');
+      if (hp && !hp.innerHTML.trim()) renderHome();
+    } catch (e) { }
+    window.addEventListener('pageshow', () => {
+      try {
+        const hp = document.getElementById('panel-home');
+        if (hp && !hp.innerHTML.trim()) renderHome();
+      } catch (e) { }
+    });
     try { a11yPass(); } catch (e) { }
     $$('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === start));
     $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + start));
   }
 
-  window.KVApp = { tab: activateTab, state: state, render: renderAll, printMilan: printMilan, printPanchang: printPanchang, printVarshphal: printVarshphal, printMuhurat: printMuhurat, yearFest: yearFest, printKundli: printKundli, printPanel: printPanel };
+  window.KVApp = { tab: activateTab, state: state, render: renderAll, printMilan: printMilan, printPanchang: printPanchang, printVarshphal: printVarshphal, printMuhurat: printMuhurat, yearFest: yearFest, printKundli: printKundli, printPanel: printPanel, birth: openBirth, open: openFeature };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

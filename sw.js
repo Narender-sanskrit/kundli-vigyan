@@ -1,5 +1,5 @@
 /* Kundli Vigyan — offline cache (network-first for the page, cache-first for assets) */
-const CACHE = 'kundli-vigyan-v6';
+const CACHE = 'kundli-vigyan-v8';
 const ASSETS = ['./manifest.json', './icon-192.png', './icon-512.png', './vendor/swe.wasm'];
 
 self.addEventListener('install', e => {
